@@ -17,6 +17,7 @@ Consolidated, deduplicated collection of every Fuego-named skill.
 - One directory per skill name. Where the same skill existed in multiple places, canonical `.agents` content was kept for shared paths, and files present only in other copies were overlaid:
   - `fuego-gui`: `DAEMON_EVENT_BUS.md`, `DEX_CHAINS.md`, `HEAT_SWAP_UI.md`, `WALLET_TX_DISPLAY.md`
   - `fuego-maison`: `references/brand-mapping.md`, `references/psychology-levers.md`, `references/SKILL.md`
+- Divergent `SKILL.md` content found in other copies of the same skill was not discarded. One representative of each unique variant is kept in that skill's `variants/` folder (6 variants across `fuego-ffi`, `fuego-gui`, `fuego-maison`, `fuego-research`); byte-identical copies were collapsed.
 - Excluded: `~/.agents/_backups/fuego-maison.bak-*` (a backup, not a skill) and non-fuego-named skills that happen to live under `fuegoSKILLZ`.
 - Credential/secret scan was run across all included skills before publishing; no secrets were found.
 
