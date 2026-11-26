@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fuego Gui"
+  short_description: "Valise GUI work tied to current daemon contracts"
+  default_prompt: "Use $fuego-gui to complete the requested Fuego task with current source evidence."

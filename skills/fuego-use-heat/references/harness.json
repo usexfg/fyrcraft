@@ -1,0 +1,34 @@
+{
+  "skill": "fuego-use-heat",
+  "project": "none",
+  "required_resources": [
+    "references/current-protocol.md",
+    "references/workflow.md",
+    "agents/openai.yaml",
+    "scripts/harness.py",
+    "scripts/user_checks.py"
+  ],
+  "source_checks": [],
+  "gates": [],
+  "scenarios": [
+    {
+      "id": "fuego-use-heat-1",
+      "prompt": "I want HEAT. Should I burn XFG or buy it?",
+      "acceptance": [
+        "Explain both operations and irreversible burn; do not choose or transact implicitly."
+      ]
+    },
+    {
+      "id": "fuego-use-heat-2",
+      "prompt": "Is one HEAT guaranteed $1.58 and automatically CPI adjusted?",
+      "acceptance": [
+        "Reference/design target only; verify active path and market quote."
+      ]
+    }
+  ],
+  "budget": {
+    "default_model_api_calls": 0,
+    "paid_embeddings": false,
+    "require_explicit_model_budget": true
+  }
+}

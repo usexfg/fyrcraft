@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fuego Use Swaps"
+  short_description: "Review atomic swap pairs, fees and refund paths"
+  default_prompt: "Use $fuego-use-swaps to complete the requested Fuego task with current source evidence."

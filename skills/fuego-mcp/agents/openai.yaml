@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fuego MCP"
+  short_description: "Secure Fuego source access and MCP maintenance"
+  default_prompt: "Use $fuego-mcp to diagnose and verify the Fuego MCP server."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fuego Build"
+  short_description: "Targeted Fuego builds and native verification gates"
+  default_prompt: "Use $fuego-build to complete the requested Fuego task with current source evidence."

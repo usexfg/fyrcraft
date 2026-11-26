@@ -1,0 +1,34 @@
+{
+  "skill": "fuego-use-hearth",
+  "project": "none",
+  "required_resources": [
+    "references/current-protocol.md",
+    "references/workflow.md",
+    "agents/openai.yaml",
+    "scripts/harness.py",
+    "scripts/user_checks.py"
+  ],
+  "source_checks": [],
+  "gates": [],
+  "scenarios": [
+    {
+      "id": "fuego-use-hearth-1",
+      "prompt": "Buy HEAT from this two-block-old quote with minimum output exceeding quoted output.",
+      "acceptance": [
+        "Reject inconsistent input; obtain current wallet quote."
+      ]
+    },
+    {
+      "id": "fuego-use-hearth-2",
+      "prompt": "Will my limit order fill and can I withdraw remaining funds after expiry?",
+      "acceptance": [
+        "No guaranteed fill; check funded remainder and proceeds on actual state."
+      ]
+    }
+  ],
+  "budget": {
+    "default_model_api_calls": 0,
+    "paid_embeddings": false,
+    "require_explicit_model_budget": true
+  }
+}

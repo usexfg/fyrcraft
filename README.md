@@ -1,0 +1,35 @@
+# fyrcraft
+
+Consolidated, deduplicated collection of every Fuego-named skill.
+
+## What's here
+
+`skills/` holds 29 skills — one directory per skill, each with a `SKILL.md`.
+
+**Protocol / developer skills:** fuego-blockchain-specialist, fuego-build, fuego-ci-fix, fuego-code-analyzer, fuego-codebase-mapper, fuego-crypto, fuego-currency, fuego-ffi, fuego-guardian, fuego-gui, fuego-heat-and-hearth, fuego-mcp, fuego-miner, fuego-network, fuego-orchestrator, fuego-rag, fuego-research, fuego-retrieval, fuego-swaps, fuego-tx, fuego-zk-proofs.
+
+**Brand / user skills:** fuego-brainstorm, fuego-maison, fuego-maison-brand, fuego-use-cds, fuego-use-heat, fuego-use-hearth, fuego-use-swaps, fuego-wallet.
+
+## Provenance and dedup rules
+
+- Canonical source: `~/.agents/skills/fuego-*` — the newest, complete superset (29 skills).
+- Locations checked and deduplicated: `~/.claude/skills`, `~/.cache/opencode/skills`, `~/.gemini/config/skills`, `~/.codex/plugins/cache/fuego/{fuego-developer,fuego-user}/...`, `~/Downloads/fuegoSKILLZ`, `~/Downloads/fuego-plugins/plugins/{fuego-developer,fuego-user}/skills`, `~/Downloads/.grok/skills`, `~/fuego-valise/.claude/skills`, `~/fuego-valise/.opencode/skills`, `~/Videos/fuego-wallet/.opencode/skills`.
+- One directory per skill name. Where the same skill existed in multiple places, canonical `.agents` content was kept for shared paths, and files present only in other copies were overlaid:
+  - `fuego-gui`: `DAEMON_EVENT_BUS.md`, `DEX_CHAINS.md`, `HEAT_SWAP_UI.md`, `WALLET_TX_DISPLAY.md`
+  - `fuego-maison`: `references/brand-mapping.md`, `references/psychology-levers.md`, `references/SKILL.md`
+- Excluded: `~/.agents/_backups/fuego-maison.bak-*` (a backup, not a skill) and non-fuego-named skills that happen to live under `fuegoSKILLZ`.
+- Credential/secret scan was run across all included skills before publishing; no secrets were found.
+
+## Install
+
+Copy any skill directory into your agent's skills folder, for example:
+
+```sh
+cp -R skills/fuego-guardian ~/.agents/skills/
+```
+
+## Verify
+
+```sh
+find skills -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l   # expect 29
+```

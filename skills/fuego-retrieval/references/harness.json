@@ -1,0 +1,41 @@
+{
+  "skill": "fuego-retrieval",
+  "project": "suite",
+  "required_resources": [
+    "references/current-protocol.md",
+    "references/workflow.md",
+    "agents/openai.yaml",
+    "scripts/harness.py"
+  ],
+  "source_checks": [
+    {
+      "path": "src/CryptoNoteCore/Blockchain.cpp",
+      "patterns": [
+        "cdHearthFeeAccumulator",
+        "m_limitDeposits"
+      ]
+    }
+  ],
+  "gates": [],
+  "scenarios": [
+    {
+      "id": "fuego-retrieval-1",
+      "prompt": "Find the current CD fee route without embeddings.",
+      "acceptance": [
+        "Return BM25 source chunks; verify file/hash/range and source limits."
+      ]
+    },
+    {
+      "id": "fuego-retrieval-2",
+      "prompt": "A cached index predates a changed fee constant.",
+      "acceptance": [
+        "Refresh source; no stale answer or semantic-search claim."
+      ]
+    }
+  ],
+  "budget": {
+    "default_model_api_calls": 0,
+    "paid_embeddings": false,
+    "require_explicit_model_budget": true
+  }
+}

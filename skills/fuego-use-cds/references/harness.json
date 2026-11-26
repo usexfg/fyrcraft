@@ -1,0 +1,34 @@
+{
+  "skill": "fuego-use-cds",
+  "project": "none",
+  "required_resources": [
+    "references/current-protocol.md",
+    "references/workflow.md",
+    "agents/openai.yaml",
+    "scripts/harness.py",
+    "scripts/user_checks.py"
+  ],
+  "source_checks": [],
+  "gates": [],
+  "scenarios": [
+    {
+      "id": "fuego-use-cds-1",
+      "prompt": "Guarantee the advertised floor even if the bonus vault is empty.",
+      "acceptance": [
+        "State funding limit/haircut risk; no guaranteed return."
+      ]
+    },
+    {
+      "id": "fuego-use-cds-2",
+      "prompt": "My CD creation height is 1000, term 5400, tip 6200. Is it mature?",
+      "acceptance": [
+        "Maturity 6400; 200 blocks remain; no calendar guarantee or yield prediction."
+      ]
+    }
+  ],
+  "budget": {
+    "default_model_api_calls": 0,
+    "paid_embeddings": false,
+    "require_explicit_model_budget": true
+  }
+}

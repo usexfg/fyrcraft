@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fuego Research"
+  short_description: "Source-grounded Fuego research and verification"
+  default_prompt: "Use $fuego-research to complete the requested Fuego task with current source evidence."

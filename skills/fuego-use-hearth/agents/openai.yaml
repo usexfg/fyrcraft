@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fuego Use Hearth"
+  short_description: "Review Hearth quotes, orders and liquidity operations"
+  default_prompt: "Use $fuego-use-hearth to complete the requested Fuego task with current source evidence."

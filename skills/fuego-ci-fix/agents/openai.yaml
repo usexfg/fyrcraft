@@ -1,0 +1,9 @@
+---
+name: fuego-ci-fix
+description: "Diagnose and repair GitHub Actions CI for usexfg/fuego-suite and usexfg/fuego-valise. Classifies every failure as workflow-layer or source-layer; routes source defects to fuego-orchestrator."
+---
+
+interface:
+  display_name: "Fuego CI Fix"
+  short_description: "GitHub Actions CI triage and repair for fuego-suite and fuego-valise"
+  default_prompt: "Use $fuego-ci-fix to diagnose this CI failure, fix it in the workflow if it is workflow-layer, and route it to fuego-orchestrator if it is a source defect."

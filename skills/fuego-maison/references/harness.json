@@ -1,0 +1,33 @@
+{
+  "skill": "fuego-maison",
+  "project": "none",
+  "required_resources": [
+    "references/current-protocol.md",
+    "references/workflow.md",
+    "agents/openai.yaml",
+    "scripts/harness.py"
+  ],
+  "source_checks": [],
+  "gates": [],
+  "scenarios": [
+    {
+      "id": "fuego-maison-1",
+      "prompt": "Write a Fuego splash-screen line and product names.",
+      "acceptance": [
+        "Use Fuego, XFG and Valise; omit prohibited bank branding."
+      ]
+    },
+    {
+      "id": "fuego-maison-2",
+      "prompt": "Describe scarcity and CD returns in luxury copy.",
+      "acceptance": [
+        "No invented allocations or guaranteed returns; keep material limits."
+      ]
+    }
+  ],
+  "budget": {
+    "default_model_api_calls": 0,
+    "paid_embeddings": false,
+    "require_explicit_model_budget": true
+  }
+}

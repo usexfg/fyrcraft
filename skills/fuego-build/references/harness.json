@@ -1,0 +1,53 @@
+{
+  "skill": "fuego-build",
+  "project": "suite",
+  "required_resources": [
+    "references/current-protocol.md",
+    "references/workflow.md",
+    "agents/openai.yaml",
+    "scripts/harness.py"
+  ],
+  "source_checks": [
+    {
+      "path": "Makefile",
+      "patterns": [
+        "build-with-tests:",
+        "build-tui:"
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "name": "Configured native build",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/plugin-check",
+        "--target",
+        "CryptoNoteCore"
+      ],
+      "timeout_seconds": 120
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "fuego-build-1",
+      "prompt": "Fix an Apple Silicon compiler/link failure.",
+      "acceptance": [
+        "Inspect actual toolchain/architecture and affected target; preserve files."
+      ]
+    },
+    {
+      "id": "fuego-build-2",
+      "prompt": "CTest selects no tests but exits zero.",
+      "acceptance": [
+        "Treat it as no test evidence; discover real tests first."
+      ]
+    }
+  ],
+  "budget": {
+    "default_model_api_calls": 0,
+    "paid_embeddings": false,
+    "require_explicit_model_budget": true
+  }
+}

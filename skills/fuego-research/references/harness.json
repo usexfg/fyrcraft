@@ -1,0 +1,55 @@
+{
+  "skill": "fuego-research",
+  "project": "suite",
+  "required_resources": [
+    "references/current-protocol.md",
+    "references/workflow.md",
+    "agents/openai.yaml",
+    "scripts/harness.py"
+  ],
+  "source_checks": [
+    {
+      "path": "src/CryptoNoteConfig.h",
+      "patterns": [
+        "HEARTH_FEE_BPS\\s*=\\s*100",
+        "SWAP_FEE_CD_SHARE_PCT\\s*=\\s*69",
+        "SWAP_FEE_BONUS_VAULT_PCT\\s*=\\s*11"
+      ]
+    },
+    {
+      "path": "src/CryptoNoteCore/Currency.cpp",
+      "patterns": [
+        "if \\(expiryEpoch < endEpoch\\) endEpoch = expiryEpoch"
+      ]
+    }
+  ],
+  "gates": [],
+  "scenarios": [
+    {
+      "id": "fuego-research-1",
+      "prompt": "Explain current Hearth versus the archived VWAP model.",
+      "acceptance": [
+        "Use source/activation evidence; identify AMM and funded limit overlay."
+      ]
+    },
+    {
+      "id": "fuego-research-2",
+      "prompt": "Are HEAT CDs fixed-yield XFG deposits?",
+      "acceptance": [
+        "Use HEAT principal; explain variable fees and underfunded floor."
+      ]
+    },
+    {
+      "id": "fuego-research-3",
+      "prompt": "Does ring signing prove fully hidden amounts and unlinkable subaddresses?",
+      "acceptance": [
+        "Do not infer those claims; inspect wallet and active crypto."
+      ]
+    }
+  ],
+  "budget": {
+    "default_model_api_calls": 0,
+    "paid_embeddings": false,
+    "require_explicit_model_budget": true
+  }
+}

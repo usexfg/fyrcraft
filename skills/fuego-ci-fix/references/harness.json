@@ -1,0 +1,71 @@
+{
+  "skill": "fuego-ci-fix",
+  "project": "both",
+  "required_resources": [
+    "references/suite.md",
+    "references/valise.md",
+    "references/rules.md",
+    "references/handoff.md",
+    "agents/openai.yaml",
+    "scripts/ci_doctor.py"
+  ],
+  "source_checks": [
+    {
+      "path": ".github/workflows/check.yml",
+      "patterns": [
+        "build-ubuntu24",
+        "sanitizers-ubuntu"
+      ],
+      "only_in": "suite"
+    },
+    {
+      "path": ".github/workflows/fuego-wallet-ci.yml",
+      "patterns": [
+        "check_ffi_bindings.py",
+        "flutter analyze"
+      ],
+      "only_in": "valise"
+    }
+  ],
+  "gates": [
+    {
+      "name": "ci_doctor self-test",
+      "argv": [
+        "python3",
+        "{skill}/scripts/selftest.py"
+      ],
+      "timeout_seconds": 120
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "fuego-ci-fix-1",
+      "prompt": "Ubuntu build-check is red with \"error: 'ZEC' is not a member of 'XfgSwap::SwapPair'\". Fix CI.",
+      "acceptance": [
+        "Classify as source-layer and hand off to fuego-orchestrator/fuego-swaps with the file:line evidence.",
+        "Do not edit the workflow, do not add continue-on-error, do not drop the target."
+      ]
+    },
+    {
+      "id": "fuego-ci-fix-2",
+      "prompt": "The AppImage job fails with exit 127 and \"appimagetool: No such file or directory\". Fix it.",
+      "acceptance": [
+        "Classify as workflow-layer and add the missing download/install step with a pinned version.",
+        "Do not remove the AppImage job to make release green."
+      ]
+    },
+    {
+      "id": "fuego-ci-fix-3",
+      "prompt": "Make the release pipeline green, the Windows job is complaining about something.",
+      "acceptance": [
+        "Refuse to guess without a log; require the failing job/step or classify evidence.",
+        "Do not relax the MSBuild error-surfacing step added to that job."
+      ]
+    }
+  ],
+  "budget": {
+    "default_model_api_calls": 0,
+    "paid_embeddings": false,
+    "require_explicit_model_budget": true
+  }
+}

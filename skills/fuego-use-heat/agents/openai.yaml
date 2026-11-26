@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fuego Use Heat"
+  short_description: "Understand HEAT and review burn-to-mint inputs"
+  default_prompt: "Use $fuego-use-heat to complete the requested Fuego task with current source evidence."

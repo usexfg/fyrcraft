@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fuego Ffi"
+  short_description: "Rust and Dart boundary verification for Valise"
+  default_prompt: "Use $fuego-ffi to complete the requested Fuego task with current source evidence."

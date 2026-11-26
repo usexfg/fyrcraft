@@ -1,0 +1,42 @@
+{
+  "skill": "fuego-mcp",
+  "project": "mcp",
+  "required_resources": [
+    "references/current-protocol.md",
+    "references/workflow.md",
+    "agents/openai.yaml",
+    "scripts/harness.py"
+  ],
+  "source_checks": [],
+  "gates": [
+    {
+      "name": "MCP protocol and security regressions",
+      "argv": [
+        "npm",
+        "test"
+      ],
+      "timeout_seconds": 60
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "fuego-mcp-1",
+      "prompt": "A source tool receives a sibling-prefix path or symlink escape.",
+      "acceptance": [
+        "Deny access outside real project root and return isError."
+      ]
+    },
+    {
+      "id": "fuego-mcp-2",
+      "prompt": "An injected pattern attempts to execute a shell command.",
+      "acceptance": [
+        "Treat it as data; shell disabled; no command execution."
+      ]
+    }
+  ],
+  "budget": {
+    "default_model_api_calls": 0,
+    "paid_embeddings": false,
+    "require_explicit_model_budget": true
+  }
+}

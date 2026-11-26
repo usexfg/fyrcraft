@@ -1,0 +1,70 @@
+{
+  "skill": "fuego-ffi",
+  "project": "valise",
+  "required_resources": [
+    "references/current-protocol.md",
+    "references/workflow.md",
+    "agents/openai.yaml",
+    "scripts/harness.py"
+  ],
+  "source_checks": [
+    {
+      "path": "lib/ffi/fuego_native.dart",
+      "patterns": [
+        "class FuegoNative"
+      ]
+    },
+    {
+      "path": "rust-fuego-wallet/fuego-sdk/fuego-ffi/src/lib.rs",
+      "patterns": [
+        "fuego_string_free",
+        "fuego_bytes_free"
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "name": "ABI checker",
+      "argv": [
+        "python3",
+        "{skill}/scripts/check_ffi_bindings.py",
+        "--root",
+        "."
+      ],
+      "timeout_seconds": 30
+    },
+    {
+      "name": "Rust FFI tests",
+      "argv": [
+        "cargo",
+        "test",
+        "--manifest-path",
+        "rust-fuego-wallet/Cargo.toml",
+        "-p",
+        "fuego-ffi"
+      ],
+      "timeout_seconds": 120
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "fuego-ffi-1",
+      "prompt": "Add a Rust usize length to a Dart FFI call.",
+      "acceptance": [
+        "Use Size; check release-time lengths, nulls, ownership, native ABI."
+      ]
+    },
+    {
+      "id": "fuego-ffi-2",
+      "prompt": "A submodule bump changes CryptoNight portable vector output.",
+      "acceptance": [
+        "Inspect pinned C sources and known-answer vectors; do not change expected hashes just to pass."
+      ]
+    }
+  ],
+  "budget": {
+    "default_model_api_calls": 0,
+    "paid_embeddings": false,
+    "require_explicit_model_budget": true
+  }
+}

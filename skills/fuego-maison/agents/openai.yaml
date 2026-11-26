@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fuego Maison"
+  short_description: "Fuego house identity with factual product claims"
+  default_prompt: "Use $fuego-maison to complete the requested Fuego task with current source evidence."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fuego Retrieval"
+  short_description: "Fresh local BM25 retrieval without embedding costs"
+  default_prompt: "Use $fuego-retrieval to complete the requested Fuego task with current source evidence."

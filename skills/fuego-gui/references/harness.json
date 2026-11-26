@@ -1,0 +1,56 @@
+{
+  "skill": "fuego-gui",
+  "project": "valise",
+  "required_resources": [
+    "references/current-protocol.md",
+    "references/workflow.md",
+    "agents/openai.yaml",
+    "scripts/harness.py"
+  ],
+  "source_checks": [
+    {
+      "path": "lib/services/daemon_manager.dart",
+      "patterns": [
+        "class DaemonManager"
+      ]
+    },
+    {
+      "path": "lib/ffi/fuego_native.dart",
+      "patterns": [
+        "class FuegoNative"
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "name": "Dart analysis",
+      "argv": [
+        "flutter",
+        "analyze",
+        "lib"
+      ],
+      "timeout_seconds": 120
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "fuego-gui-1",
+      "prompt": "A wallet has a stale HEAT quote after switching networks. Fix its screen.",
+      "acceptance": [
+        "Separate stale/loading/error states; recheck network and quote before review."
+      ]
+    },
+    {
+      "id": "fuego-gui-2",
+      "prompt": "Update the CD and cross-chain fee displays.",
+      "acceptance": [
+        "HEAT principal; 69/11/20 distribution; no historical hardcoded APY."
+      ]
+    }
+  ],
+  "budget": {
+    "default_model_api_calls": 0,
+    "paid_embeddings": false,
+    "require_explicit_model_budget": true
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fuego Use Cds"
+  short_description: "Review HEAT CD terms, maturity and variable yield"
+  default_prompt: "Use $fuego-use-cds to complete the requested Fuego task with current source evidence."
