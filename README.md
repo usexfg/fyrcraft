@@ -1,10 +1,10 @@
 # fyrcraft
 
-Consolidated, deduplicated collection of every Fuego-named skill.
+Consolidated, deduplicated collection of every Fuego-named skill, plus selected brand and typography skills and assets.
 
 ## What's here
 
-`skills/` holds 29 skills — one directory per skill, each with a `SKILL.md`.
+`skills/` holds 31 skills — one directory per skill, each with a `SKILL.md`: 29 Fuego-named skills plus `don-draper-marketing` and `gold-leaf-typography`.
 
 **Protocol / developer skills:** fuego-blockchain-specialist, fuego-build, fuego-ci-fix, fuego-code-analyzer, fuego-codebase-mapper, fuego-crypto, fuego-currency, fuego-ffi, fuego-guardian, fuego-gui, fuego-heat-and-hearth, fuego-mcp, fuego-miner, fuego-network, fuego-orchestrator, fuego-rag, fuego-research, fuego-retrieval, fuego-swaps, fuego-tx, fuego-zk-proofs.
 
@@ -19,6 +19,8 @@ Consolidated, deduplicated collection of every Fuego-named skill.
   - `fuego-maison`: `references/brand-mapping.md`, `references/psychology-levers.md`, `references/SKILL.md`
 - Divergent `SKILL.md` content found in other copies of the same skill was not discarded. One representative of each unique variant is kept in that skill's `variants/` folder (6 variants across `fuego-ffi`, `fuego-gui`, `fuego-maison`, `fuego-research`); byte-identical copies were collapsed.
 - Excluded: `~/.agents/_backups/fuego-maison.bak-*` (a backup, not a skill) and non-fuego-named skills that happen to live under `fuegoSKILLZ`.
+- `don-draper-marketing` and `gold-leaf-typography` were added on request. All copies found were byte-identical, so one canonical copy of each was used.
+- `assets/gold-g-logo-1.jpg` is the gold "G" logo image supplied inline. It is byte-identical (MD5 `2e56c77bfa971197eb1557a6e93edb39`) to its original source `~/Downloads/FRN.jpeg`; a 1024×1024 JPEG, stored unmodified.
 - Credential/secret scan was run across all included skills before publishing; no secrets were found.
 
 ## Install
@@ -32,5 +34,5 @@ cp -R skills/fuego-guardian ~/.agents/skills/
 ## Verify
 
 ```sh
-find skills -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l   # expect 29
+find skills -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l   # expect 31
 ```
