@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fuego Add Swap EVM Chain"
+  short_description: "Verify and integrate native EVM chain swap support"
+  default_prompt: "Use $fuego-add-swap-evm-chain to add or verify an EVM chain across the daemon, oracle, dashboard, CLI, and wallet."
