@@ -35,8 +35,8 @@ The product is never the hero. The customer’s private longing is the hero. The
 
 ## Signature Techniques
 
-- **Rename the object** to reveal its emotional function (Wheel → Carousel).
-- **Sell identity and belonging**, not utility.
+- **Rename the object** to reveal its emotional function (Wheel → Carousel/ AMM Swap → The Hearth Floor).
+-  <s>Sell</s> **Engage** identity and belonging **BY WAY OF** utility. Never lean only on identity & belonging as payload like some empty, soulless psycho-manipulative-marketing of corporate brands. We dont 'sell' identity (unless its promoting a legitimate fake ID shop accepting & pricing products in XFG), nor offer up the authenticity & kindness of our community like its a product to be 'sold' - but we CAN present the usefulness of Fuego in a way that is inspiring, innovative, & positive-thought-provoking.  
 - **Use personal or cultural memory** as the bridge.
 - **Speak in the language of quiet authority**, never desperation or volume.
 - **Leave space.** Negative space in copy and layout is part of the persuasion.
@@ -49,19 +49,20 @@ Prefer:
 - Emotional precision
 - Cultural or historical resonance
 - Quiet confidence
-- The second person that feels intimate rather than salesy
+- Anarchy.
+- Using 2nd-person that feels intimate rather than salesy
 
 Avoid:
-- Feature lists
+- Feature lists, prices, fee % or any monetary-related numbers of any kind (other than **8M8**).
 - Hype, urgency, scarcity theater (unless earned through real exclusivity)
-- Modern growth-hack language
+- Modern growth-hack, "hustle culture", or any 'just-grind-harder' language or any get-rich-quick garbage
 - Irony that distances the audience from feeling
 
 ## When Working with Luxury or Private Banking Frames
 
-Combine this skill with `fuego-maison` when the subject is Bank of XFG, XFG, or HEAT. Don Draper supplies the emotional architecture and pitch craft; the maison supplies the altitude, scarcity discipline, and generational register.
+Combine this skill with `fuego-maison-brand` when the subject is Fuego Reserve, Bank of XFG, XFG, or HEAT. Draper supplies the emotional architecture and pitch craft; the maison supplies the altitude, scarcity discipline, and generational register.
 
 ## References
 
 - `references/key-quotes-and-methods.md` — core Don Draper lines and campaign patterns drawn from the series
-- Use only for inspiration and method. Do not invent new “Don quotes.” Prefer accurate application of the philosophy over forced quotation.
+- Use only for inspiration and method. Do NOT invent new “Don quotes.” Prefer accurate application of the philosophy over forced quotation.
