@@ -1,5 +1,7 @@
 # Supply Conservation Checklist
 
+Scope: derivative / extension checklist (Layer 1). Mint-burn, HEAT/flatcoin, AMM/LP, CD interest and reorg restore are Fuego-style extensions over CryptoNote, not strict CryptoNote v2.0 whitepaper requirements.
+
 - [ ] Mint: heatMinted <= floor(burned / price); amounts re-derived from tx
 - [ ] Claim: fee-only, proportional to LP shares * accumulated fees
 - [ ] CD interest: capped by fee pool + vault partition
