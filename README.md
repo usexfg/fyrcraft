@@ -4,11 +4,13 @@ Consolidated, deduplicated collection of every Fuego-named skill, plus selected 
 
 ## What's here
 
-`skills/` holds 31 skills — one directory per skill, each with a `SKILL.md`: 29 Fuego-named skills plus `don-draper-marketing` and `gold-leaf-typography`.
+`skills/` holds 38 skills — one directory per skill, each with a `SKILL.md`: 31 Fuego-named skills plus `atomic-swap-security`, `cryptonote-privacy-audit`, `don-draper-marketing`, `flame-maester`, `gold-leaf-typography`, `yield-intelligence`, and the self-contained `okoc` behavioral baseline.
 
 **Protocol / developer skills:** fuego-blockchain-specialist, fuego-build, fuego-ci-fix, fuego-code-analyzer, fuego-codebase-mapper, fuego-crypto, fuego-currency, fuego-ffi, fuego-guardian, fuego-gui, fuego-heat-and-hearth, fuego-mcp, fuego-miner, fuego-network, fuego-orchestrator, fuego-rag, fuego-research, fuego-retrieval, fuego-swaps, fuego-tx, fuego-zk-proofs.
 
 **Brand / user skills:** fuego-brainstorm, fuego-maison, fuego-maison-brand, fuego-use-cds, fuego-use-heat, fuego-use-hearth, fuego-use-swaps, fuego-wallet.
+
+**Agent baseline:** `okoc` — mandatory behavioral baseline. It is self-contained: the required context-pruning skill, the `007` security skill, the full Karpathy guardrails, and `ai-md` are bundled under `skills/okoc/references/`, so `cp -R skills/okoc ~/.agents/skills/` is sufficient. See `skills/okoc/DEPENDENCIES.md`.
 
 ## Provenance and dedup rules
 
@@ -34,5 +36,5 @@ cp -R skills/fuego-guardian ~/.agents/skills/
 ## Verify
 
 ```sh
-find skills -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l   # expect 31
+find skills -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l   # expect 38
 ```
