@@ -329,6 +329,12 @@ origin, not `*` unless the data is fully public).
   canonical page. One canonical URL gets promoted everywhere; mirrors
   exist for reach/failover, not as rival homes. (CSS `::after` on the
   title is enough for the badge when the DOM is shared across hosts.)
+  Color-code by host brand, overriding only the accent tokens in that
+  instance's copy: canonical gold `#D4AF5F` (or orange-red if it is not
+  canonical), Cloudflare orange `#F6821F` with white badge text, Vercel
+  black/white, Netlify teal `#00C7B7`, GitHub slate/white, Streamlit
+  red `#FF4B4B`. Keep the product logo/glyph colors untouched — the host
+  brand owns the chrome accents, not the product mark.
 - A REST gateway in front of the daemon is not a daemon replacement. For
   Fuego, `xfgapi` fans one aggregate pull back out into many REST calls
   and adds its own process/database/wallet coupling, so it is worse as
