@@ -1,7 +1,7 @@
 ---
 name: free-service-explorer
 description: Build a free-tier public explorer or stats app for a self-hosted service from one aggregate RPC snapshot. Use when the user wants a public dashboard, explorer, status page, or agent-facing stats app for a node, daemon, indexer, or API without paid hosting, fan-out RPC calls, or a build step.
-version: "1.1.0"
+version: "1.2.0"
 ---
 
 # Free-Service Explorer
@@ -243,6 +243,50 @@ of top and bottom. Then tell the user the three things that keep it
 alive: the node must stay synced, the bridge process must keep running,
 and a tunnel hostname change requires the two-placeholder edit in
 step 4 plus a republish.
+
+## Platform adapters beyond Charming
+
+The pattern (one aggregate pull → read-only bridge → public tunnel →
+polled page) is portable. What changes per host is only **where the
+bridge lives** and **how the page reaches it**. Free-tier figures below
+were verified against vendor pricing pages in Dec 2026; re-check before
+quoting them to a user.
+
+| Host | Free tier (verified) | Bridge placement | Page fetch path | Watch out |
+|---|---|---|---|---|
+| **Charming** (reference) | Free account; API-published revisions | Local `bridge.mjs` behind tunnel | Server-side `fetch`, exact-origin allowlist in `package.json` | Shell CSP `font-src` only self/charm.ing/fonts.gstatic.com; text-only files (embed images as data URIs) |
+| **Cloudflare Workers + Pages** | Workers Free: 100k requests/day, 10 ms CPU/invocation; static asset requests free & unlimited | **Worker** (`assets/cloudflare-worker.js`): allowlist proxy to the tunnel origin, CORS for the Pages origin | Browser → Worker (CORS) → tunnel → local bridge or daemon. Subrequests from the Worker are not billed as requests | 10 ms CPU is plenty for a pass-through proxy, not for heavy transforms. Needs a Cloudflare account; deploy via `wrangler deploy` or Git |
+| **Vercel Hobby** | $0: 1M CDN requests/mo, 100 GB fast data transfer included | Serverless function / API route with the same allowlist | Browser → function → tunnel/daemon | Hobby function limits differ from Pro; check duration/concurrency quotas for your shape before committing |
+| **Netlify Free** | $0 forever, **300 credits/mo metered** (deploy 15cr, requests 2cr/10k, bandwidth 20cr/GB, compute 10cr/GB-hour) | Netlify Function with the same allowlist | Browser → function → tunnel/daemon | Credit burn is the constraint: a 60 s tip poll per viewer is cheap, but a chatty page can eat the month. Private by default until published |
+| **GitHub Pages** | Free static hosting from a repo (soft bandwidth/build limits apply) | **None hosted** — browser fetches the tunnel bridge directly | Browser → local `bridge.mjs` with `BRIDGE_CORS_ORIGIN=https://<owner>.github.io` (template includes the opt-in CORS mode) | No server fetch and no secrets: the tunnel origin sits in page source. That is fine for a read-only public bridge, never for anything authenticated |
+| **Streamlit Community Cloud** | Free for public apps; deploy from a GitHub repo branch + file, push to update | None needed: the Streamlit app process fetches the bridge/tunnel server-side | Server-side (`requests`) → bridge; timer rerun for the tip check | Full Python rewrite of the UI (or embed the existing HTML via a custom component). Best if the operator already speaks Python |
+| **Hugging Face Spaces** | CPU Basic hardware is free (2 vCPU/16 GB) **but creating new compute Spaces (Gradio/Docker) now requires a paid plan**; static Spaces are free | Static Space + CORS bridge, same as GitHub Pages | Browser → bridge | Do not plan a dynamic Space on the free tier anymore |
+
+Sunsetting — do **not** build on: **Val Town** (shutdown announced
+2027-01-10) despite a generous free tier, and **Deno Deploy** (sunset
+announced for 2027-04). Check for a sunset banner before adopting any
+platform in this space.
+
+Selection guidance:
+
+- Closest Charming parity (server-side fetch, no browser CORS, generous
+  free quota, git/API deploys): **Cloudflare Workers + Pages**. The
+  Worker replaces both the Charming server-fetch allowlist and, if you
+  point it straight at the daemon through the tunnel, can replace the
+  local bridge process entirely.
+- Zero new infrastructure: **GitHub Pages + CORS bridge**. Publish by
+  pushing static files; the only moving parts stay on the operator's
+  machine (daemon, bridge, tunnel).
+- Already-in-Python shop: **Streamlit Community Cloud**.
+- Vercel/Netlify work, but read their current function/credit quotas
+  first — both meter differently from Charming/Cloudflare.
+
+In every adapter the invariants from Steps 1–3 are unchanged: one
+aggregate pull, additive fields, cheap tip polling, read-only
+allowlisted bridge (never widen it for a new host), anonymous
+verification after publish (now including a CORS preflight check on
+browser-fetch adapters: an `OPTIONS` request must return your exact
+origin, not `*` unless the data is fully public).
 
 ## Pitfalls from real builds
 

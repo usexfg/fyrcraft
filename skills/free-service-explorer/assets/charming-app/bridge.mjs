@@ -23,6 +23,10 @@ import http from 'node:http';
 const PORT = Number(process.env.BRIDGE_PORT || 8080);
 const UPSTREAM = process.env.FUEGO_RPC_UPSTREAM || 'http://127.0.0.1:8080'; // set to the daemon RPC origin
 const APP_URL = process.env.CHARMING_APP_URL || 'https://YOUR-APP-URL'; // set to the published app URL
+// Set BRIDGE_CORS_ORIGIN (e.g. https://<owner>.github.io) only for static-host
+// adapters whose browser JS fetches this bridge directly. Off by default:
+// the Charming adapter fetches server-side and needs no CORS.
+const CORS_ORIGIN = process.env.BRIDGE_CORS_ORIGIN || '';
 
 // The tunnel is public. Forward only read-only endpoints the app and the
 // status page need, so the bridge cannot be used to submit transactions or
@@ -127,6 +131,17 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
+    if (CORS_ORIGIN && req.method === 'OPTIONS') {
+      res.writeHead(204, {
+        'access-control-allow-origin': CORS_ORIGIN,
+        'access-control-allow-methods': 'POST, OPTIONS',
+        'access-control-allow-headers': 'content-type',
+        vary: 'Origin',
+      });
+      res.end();
+      return;
+    }
+
     if (req.method !== 'POST') {
       res.writeHead(405, { 'content-type': 'text/plain; charset=utf-8' });
       res.end('Method not allowed. Open / for status, or POST an RPC method to this bridge.');
@@ -141,7 +156,12 @@ const server = http.createServer(async (req, res) => {
 
     const body = await readBody(req);
     const upstream = await rpc(path, body);
-    res.writeHead(upstream.status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
+    const fwdHeaders = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' };
+    if (CORS_ORIGIN) {
+      fwdHeaders['access-control-allow-origin'] = CORS_ORIGIN;
+      fwdHeaders.vary = 'Origin';
+    }
+    res.writeHead(upstream.status, fwdHeaders);
     res.end(upstream.text);
   } catch (err) {
     res.writeHead(502, { 'content-type': 'application/json; charset=utf-8' });
