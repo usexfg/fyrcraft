@@ -322,6 +322,13 @@ origin, not `*` unless the data is fully public).
 - Meters need the *equivalent* labeled, not just the fill: show current
   value, launch/anchor value, and both scale bounds, or a 1.6% fill reads
   as broken instead of reciprocal.
+- When the same explorer runs on several hosts, label the instance, not
+  just the brand: a small host badge by the title (e.g. canonical host
+  vs `MIRROR · <host>` with a different tint), a distinct page `<title>`
+  per instance, and `noindex` on mirrors so they do not compete with the
+  canonical page. One canonical URL gets promoted everywhere; mirrors
+  exist for reach/failover, not as rival homes. (CSS `::after` on the
+  title is enough for the badge when the DOM is shared across hosts.)
 - A REST gateway in front of the daemon is not a daemon replacement. For
   Fuego, `xfgapi` fans one aggregate pull back out into many REST calls
   and adds its own process/database/wallet coupling, so it is worse as
