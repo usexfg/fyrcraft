@@ -255,7 +255,7 @@ quoting them to a user.
 | Host | Free tier (verified) | Bridge placement | Page fetch path | Watch out |
 |---|---|---|---|---|
 | **Charming** (reference) | Free account; API-published revisions | Local `bridge.mjs` behind tunnel | Server-side `fetch`, exact-origin allowlist in `package.json` | Shell CSP `font-src` only self/charm.ing/fonts.gstatic.com; text-only files (embed images as data URIs) |
-| **Cloudflare Workers + Pages** | Workers Free: 100k requests/day, 10 ms CPU/invocation; static asset requests free & unlimited | **Worker** (`assets/cloudflare-worker.js`): allowlist proxy to the tunnel origin, CORS for the Pages origin | Browser → Worker (CORS) → tunnel → local bridge or daemon. Subrequests from the Worker are not billed as requests | 10 ms CPU is plenty for a pass-through proxy, not for heavy transforms. Needs a Cloudflare account; deploy via `wrangler deploy` or Git |
+| **Cloudflare Workers + Pages** | Workers Free: 100k requests/day, 10 ms CPU/invocation; static asset requests free & unlimited | **Worker + static assets** (`assets/cloudflare-worker-project/`): same-origin `/api/*` allowlist proxy to the tunnel origin; `assets/cloudflare-worker.js` is the CORS variant for a separately hosted Pages origin | Browser → same-origin Worker `/api/...` → tunnel → local bridge or daemon. Subrequests from the Worker are not billed as requests | 10 ms CPU is plenty for a pass-through proxy, not for heavy transforms. Needs a Cloudflare account for a durable deploy; `wrangler deploy --temporary` is useful proof-only (claim/recreate promptly). Deploy via `wrangler deploy` or Git |
 | **Vercel Hobby** | $0: 1M CDN requests/mo, 100 GB fast data transfer included | Serverless function / API route with the same allowlist | Browser → function → tunnel/daemon | Hobby function limits differ from Pro; check duration/concurrency quotas for your shape before committing |
 | **Netlify Free** | $0 forever, **300 credits/mo metered** (deploy 15cr, requests 2cr/10k, bandwidth 20cr/GB, compute 10cr/GB-hour) | Netlify Function with the same allowlist | Browser → function → tunnel/daemon | Credit burn is the constraint: a 60 s tip poll per viewer is cheap, but a chatty page can eat the month. Private by default until published |
 | **GitHub Pages** | Free static hosting from a repo (soft bandwidth/build limits apply) | **None hosted** — browser fetches the tunnel bridge directly | Browser → local `bridge.mjs` with `BRIDGE_CORS_ORIGIN=https://<owner>.github.io` (template includes the opt-in CORS mode) | No server fetch and no secrets: the tunnel origin sits in page source. That is fine for a read-only public bridge, never for anything authenticated |
@@ -273,7 +273,11 @@ Selection guidance:
   free quota, git/API deploys): **Cloudflare Workers + Pages**. The
   Worker replaces both the Charming server-fetch allowlist and, if you
   point it straight at the daemon through the tunnel, can replace the
-  local bridge process entirely.
+  local bridge process entirely. The reference Fuego mirror was proven
+  with the Worker+Assets template in `assets/cloudflare-worker-project/`
+  (static page + same-origin `/api/*` allowlist); `wrangler deploy
+  --temporary` works for a proof deployment, but a durable URL needs a
+  claimed/real Cloudflare account.
 - Zero new infrastructure: **GitHub Pages + CORS bridge**. Publish by
   pushing static files; the only moving parts stay on the operator's
   machine (daemon, bridge, tunnel).
@@ -318,3 +322,10 @@ origin, not `*` unless the data is fully public).
 - Meters need the *equivalent* labeled, not just the fill: show current
   value, launch/anchor value, and both scale bounds, or a 1.6% fill reads
   as broken instead of reciprocal.
+- A REST gateway in front of the daemon is not a daemon replacement. For
+  Fuego, `xfgapi` fans one aggregate pull back out into many REST calls
+  and adds its own process/database/wallet coupling, so it is worse as
+  the explorer's source of truth. Its one genuinely additive trick is
+  continuously polling and storing Hearth price candles; use that only as
+  a separate historical-price feed if the gateway runs 24/7, and keep the
+  daemon's aggregate summary canonical for the dashboard.
