@@ -1,10 +1,15 @@
-# fyrcraft
+# FYRCRAFT
 
-Consolidated, deduplicated collection of Fuego skills, plus selected security, brand, creative, and agent-baseline skills for agents working in the USEXFG GitHub organization.
+Collection of Fuego skills.  Selective security, brand, creative, and agent-baseline skills for working with agents in the USEXFG GitHub organization.
 
 ## What's here
 
-`skills/` holds 38 skills — one directory per skill, each with a `SKILL.md`: 31 Fuego-named skills plus `atomic-swap-security`, `cryptonote-privacy-audit`, `don-draper-marketing`, `flame-maester`, `gold-leaf-typography`, `yield-intelligence`, and the self-contained `okoc` behavioral baseline.
+`skills/` holds 38 skills — one directory per skill, each with a `SKILL.md`: 
+
+31 Fuego-named skills,
+
+plus
+`atomic-swap-security`, `cryptonote-privacy-audit`, `don-draper-marketing`, `flame-maester`, `gold-leaf-typography`, `yield-intelligence`, and the self-contained `okoc` behavioral baseline.
 
 **Protocol / developer skills (23):** fuego-add-swap-chain, fuego-add-swap-evm-chain, fuego-blockchain-specialist, fuego-build, fuego-ci-fix, fuego-code-analyzer, fuego-codebase-mapper, fuego-crypto, fuego-currency, fuego-ffi, fuego-guardian, fuego-gui, fuego-heat-and-hearth, fuego-mcp, fuego-miner, fuego-network, fuego-orchestrator, fuego-rag, fuego-research, fuego-retrieval, fuego-swaps, fuego-tx, fuego-zk-proofs.
 
