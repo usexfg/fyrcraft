@@ -97,8 +97,14 @@ Rules:
 This is the exact stack this skill was distilled from. An agent with (a) a
 synced Fuego full node (`fuegod`) with core RPC enabled and (b) the user's
 Charming account credentials available can reproduce it end to end.
-Template sources live in `assets/charming-app/` — copy them, replace the
-`YOUR-TUNNEL-ORIGIN` / `YOUR-APP-URL` placeholders, publish, verify.
+The canonical app sources live in the **usexfg/xfg-explorer** repo on
+its **`stats` branch** (`charming/`, `cloudflare/`, `bridge/`) — clone
+that, replace the `YOUR-TUNNEL-ORIGIN` / `YOUR-APP-URL` placeholders,
+publish, verify. This skill keeps only the small generic templates
+(`assets/charming-app/bridge.mjs`, `assets/cloudflare-worker.js`,
+`assets/cloudflare-worker-project/`); do not copy the explorer back
+into the skill or the daemon repo — duplicated copies drift (it
+happened: the copies here and in fuego-suite diverged within days).
 
 Architecture:
 
@@ -193,23 +199,27 @@ per-install secret-shaped value in the app (it is public, but it is
 
 ### 4. App files
 
-Copy `assets/charming-app/{package.json,server.js,ui.js,styles.css}` into
-a working directory and replace `https://YOUR-TUNNEL-ORIGIN` with your
-tunnel origin in **both**:
+Clone the **usexfg/xfg-explorer** repo's `stats` branch (canonical
+app sources) and replace `https://YOUR-TUNNEL-ORIGIN` with your tunnel
+origin in **both**:
 
-- `package.json` → `charming.permissions.server.fetch`
-- `server.js` → `FUEGO_RPC_URL`
+- `charming/package.json` → `charming.permissions.server.fetch`
+- `charming/server.js` → `FUEGO_RPC_URL`
 
 Rebrand if it is not a Fuego node page: `charming.name` in
-`package.json`, the `<h1>` in `ui.js` `frame()`, and the card/row labels.
-Keep the structure: hero (TVL) → difficulty chart → epoch audit → supply
-(incl. circulating) → HEAT collateral → FCI (hearthstone first row) →
-Hearth Floor flanked by the two 0–8 spot meters → v12 pair
-(CDs + Aliases under one banner) → recent blocks table → block activity
-chart (txn bars + block-time vs target) → Protocol Held with composition
-bar. `ui.js` embeds the emblem as a chunked base64 data URI because the
-runtime stores text files only — swap that string if you rebrand the logo.
-Syntax-check before every publish: `node --check ui.js`.
+`package.json`, the `<h1>` in `charming/ui.js` `frame()`, and the
+card/row labels. Keep the structure: hero (TVL, left-aligned value) →
+difficulty chart → epoch audit → supply (incl. circulating) → HEAT
+collateral → Hearth Floor flanked by the two 0–8 spot meters → v12
+pair (CDs + Aliases under one banner) → recent blocks table → block
+activity chart (txn bars + block-time vs target) → Protocol Held with
+composition bar → FCI full-width at the bottom (hearthstone first
+row). `ui.js` embeds the emblem as a chunked base64 data URI because
+the runtime stores text files only — swap that string if you rebrand
+the logo. Syntax-check before every publish: `node --check ui.js`.
+Publish from the explorer checkout, not from the daemon repo: the
+daemon repo (fuego-suite) keeps only the `get_network_summary` fields
+plus docs; frontends duplicated there drift within days.
 
 ### 5. Publish (Charming API)
 
