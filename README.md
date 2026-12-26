@@ -4,7 +4,7 @@ Collection of Fuego skills.  Selective security, brand, creative, and agent-base
 
 ## What's here
 
-`skills/` holds 38 skills — one directory per skill, each with a `SKILL.md`: 
+`skills/` holds 56 skills — one directory per skill, each with a `SKILL.md`: 
 
 31 Fuego-named skills,
 
@@ -17,7 +17,9 @@ plus
 
 **Security / audit skills (2):** atomic-swap-security, cryptonote-privacy-audit.
 
-**Other skills (4):** don-draper-marketing, flame-maester, gold-leaf-typography, yield-intelligence.
+**Other skills (5):** don-draper-marketing, flame-maester, free-service-explorer, gold-leaf-typography, yield-intelligence.
+
+**Repository changelog skills (17):** one `*-changelog` skill per non-archived usexfg repository, sharing one engine at `skills/_shared/repo_changelog.py`. See [`skills/README.md`](skills/README.md) for the list.
 
 **Agent baseline (1):** `okoc` — mandatory behavioral baseline. It is self-contained: the required context-pruning skill, the `007` security skill, the full Karpathy guardrails, and `ai-md` are bundled under `skills/okoc/references/`, so `cp -R skills/okoc ~/.agents/skills/` is sufficient. See `skills/okoc/DEPENDENCIES.md`. The repository root `AGENTS.md` mandates this skill for every agent session and for any pull request or direct commit to `main`.
 
@@ -45,10 +47,12 @@ cp -R skills/okoc ~/.agents/skills/
 cp -R skills/fuego-guardian ~/.agents/skills/
 ```
 
+Changelog skills need the shared engine too: copy `skills/_shared` along with any `skills/*-changelog` directory.
+
 ## Verify
 
 ```sh
-find skills -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l   # expect 38
+find skills -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l   # expect 56
 test -s skills/okoc/references/recursive-context-pruning-token-budgeting/SKILL.md
 test -s skills/okoc/references/007/SKILL.md
 ```
