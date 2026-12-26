@@ -1,0 +1,37 @@
+name: Seed changelog baselines
+
+on:
+  push:
+    branches:
+      - chore/repo-changelog-skills
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: chore/repo-changelog-skills
+      - name: Run shared engine for all 17 skills
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          for skill in skills/*-changelog; do
+            python3 skills/_shared/repo_changelog.py --skill-dir "$skill"
+          done
+      - name: Commit baselines
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 'skills/*-changelog/changelog.md' 'skills/*-changelog/state.json'
+          if git diff --cached --quiet; then
+            echo "No baseline changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: seed changelog baselines"
+          git push origin HEAD:chore/repo-changelog-skills
