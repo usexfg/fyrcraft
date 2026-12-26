@@ -1,0 +1,21 @@
+{
+  "owner": "usexfg",
+  "repo": "fyrcraft",
+  "branch": "main",
+  "url": "https://github.com/usexfg/fyrcraft",
+  "description": "Fuego skills collection",
+  "language": "Python",
+  "topics": [
+    "ai-skills"
+  ],
+  "archived": false,
+  "repo_changelogs": [
+    "CHANGELOG.agent.md"
+  ],
+  "bootstrap_commits": 20,
+  "max_commit_pages": 5,
+  "skip_merges": true,
+  "include_commits": true,
+  "include_releases": true,
+  "include_issues": true
+}
