@@ -1,0 +1,28 @@
+{
+  "owner": "usexfg",
+  "repo": "usexfg.org",
+  "branch": "master",
+  "url": "https://github.com/usexfg/usexfg.org",
+  "description": "Fuego Reserve | Le Maison de XFG — Sovereign House of Sound Money",
+  "language": "HTML",
+  "topics": [
+    "cryptonote",
+    "freedom",
+    "fuego",
+    "fuego-xfg",
+    "dexfg",
+    "heat",
+    "money",
+    "privacy-coins",
+    "private",
+    "sound-money"
+  ],
+  "archived": false,
+  "repo_changelogs": [],
+  "bootstrap_commits": 20,
+  "max_commit_pages": 5,
+  "skip_merges": true,
+  "include_commits": true,
+  "include_releases": true,
+  "include_issues": true
+}

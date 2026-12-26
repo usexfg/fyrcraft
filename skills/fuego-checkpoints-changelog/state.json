@@ -1,0 +1,39 @@
+{
+  "baseline_done": {
+    "commits": true,
+    "releases": true,
+    "issues": true
+  },
+  "seen_commits": [
+    "67ec242aab60d37f4c48ae170ebbcf54e15d4064",
+    "bb625b0cf8baa6b4f2a36e01b279204546c69d1b",
+    "16a4592d34f0cbd649c517b41ca9ce56e09807d1",
+    "ef5bb938355e1c52415d9b3c72855115a815f0b4",
+    "aaa6037d98a5e02b6f238a8d955790ff43a5a1ed",
+    "57e928d81cf418997494c4a70a0d97ed49f99cc6",
+    "ac88a6657240e43533b6b419bc3690b1d19ff770",
+    "0f65730f085a59c8447b64ed34fc2a9d5f89d49d",
+    "9efe47196665c7132367e6b595b5647c5813c25e",
+    "20d521d4850869f7490eb7daa34b14f4c0802488",
+    "a190d632daba4bc07f2037d80813a221e47d509a",
+    "49539c94c6ab9b0cb8534bd127a47e983700f9de",
+    "7e844c6de160c2bdec8c69b4072a98d2da10857c",
+    "51274829a6a101c5b5aa2b0521dfb18b72ce7462",
+    "e5420667cfafd2711ac8c7024ad11a343e600233",
+    "73f1d722340b7cc6d06d4863d81936414604c68f",
+    "19ef06817d92183486c7051c63348eb44ee80eaa",
+    "03cab25318deaabcdd30554620dd1b62f07acfb2",
+    "a019231184dcfb7f731258edc6524aad3e783c27",
+    "648633899bc8fcbc05e270d4d40e1ec3423851cf",
+    "27f2fe842145da1c6fb85320b84c3210f8ea9833",
+    "e61f0a16a37c5e4f0bea046c82fbc0a1d7bdc098",
+    "921ed131d34e606d1fd7e22b2263fafede121fbc"
+  ],
+  "last_commit_at": "2025-07-10T21:39:35Z",
+  "seen_releases": [],
+  "seen_issues": [],
+  "repo": "usexfg/fuego-checkpoints",
+  "branch": "master",
+  "skill": "fuego-checkpoints-changelog",
+  "last_sync": "2026-12-26T08:20:13Z"
+}

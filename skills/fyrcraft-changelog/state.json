@@ -1,0 +1,34 @@
+{
+  "baseline_done": {
+    "commits": true,
+    "releases": true,
+    "issues": true
+  },
+  "seen_commits": [
+    "490e4a4f04862b369e6c149fe936b1ceb8d1379a",
+    "d9b5e7d37e159a04c2286483573db1b80e61ac9c",
+    "972bb35644085396c3748347d6656bbb8c9bea84",
+    "1f6841c0390abdaf0b4146756637c6e632159359",
+    "85508834ee3c2c1bdee8cf2571acf655177b8b36",
+    "a6f923dc0372233dda411f90bfdbe682034f28a5",
+    "628701eb836e0fbc2939a82437eb05f7893f789f",
+    "67aea582cfefd42d258625cbf1b673050d41232e",
+    "52ebd87141f899a7b198af97ddd2ef1eb0a03bd8",
+    "2e5d066d29751925fd33b73a8f05156b752b1029",
+    "20959592d0303bce5703f1d4a31c30c2b9ebc895",
+    "094458f8337b643bb35e1738ee2501feffaed336",
+    "6275a26f83f406089b1bb4bbb28d7f4a1a3d28b6",
+    "42e4381aa10657c91a4bd4bb6388147ae6a3e928",
+    "ae52531512fac7257539e6bbeba377cb827121c6",
+    "c949da07e53b37931686aa4477b7184338bba7e6",
+    "c6b9d2d84f77208e3af9bd5aa5c6f0eea3fb81a6",
+    "2cb2e15ef4a64823a92468695f81e0841cfeeb7b"
+  ],
+  "last_commit_at": "2026-12-24T08:02:35Z",
+  "seen_releases": [],
+  "seen_issues": [],
+  "repo": "usexfg/fyrcraft",
+  "branch": "main",
+  "skill": "fyrcraft-changelog",
+  "last_sync": "2026-12-26T08:20:22Z"
+}

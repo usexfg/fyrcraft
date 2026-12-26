@@ -1,0 +1,17 @@
+{
+  "owner": "usexfg",
+  "repo": ".github",
+  "branch": "main",
+  "url": "https://github.com/usexfg/.github",
+  "description": "Organization profile and shared automation for usexfg (.github repo)",
+  "language": "Shell",
+  "topics": [],
+  "archived": false,
+  "repo_changelogs": [],
+  "bootstrap_commits": 20,
+  "max_commit_pages": 5,
+  "skip_merges": true,
+  "include_commits": true,
+  "include_releases": true,
+  "include_issues": true
+}

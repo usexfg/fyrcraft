@@ -1,0 +1,32 @@
+{
+  "owner": "usexfg",
+  "repo": "fuego-suite",
+  "branch": "master",
+  "url": "https://github.com/usexfg/fuego-suite",
+  "description": "Sovereign p2p privacy blockchain banking network node suite (TUI / CLI)",
+  "language": "C++",
+  "topics": [
+    "cryptonote",
+    "decentralized",
+    "fuego",
+    "ledger",
+    "privacy",
+    "xfg",
+    "proof-of-work",
+    "cnupx2",
+    "dragonglass",
+    "fango"
+  ],
+  "archived": false,
+  "repo_changelogs": [
+    "CHANGELOG.agent.md",
+    "docs/changelog.mdx",
+    "cliff.toml"
+  ],
+  "bootstrap_commits": 20,
+  "max_commit_pages": 5,
+  "skip_merges": true,
+  "include_commits": true,
+  "include_releases": true,
+  "include_issues": true
+}

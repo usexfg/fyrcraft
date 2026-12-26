@@ -1,0 +1,17 @@
+{
+  "owner": "usexfg",
+  "repo": "xfg-explorer",
+  "branch": "master",
+  "url": "https://github.com/usexfg/xfg-explorer",
+  "description": "Blockchain Explorer for Fuego (XFG) cryptocurrency",
+  "language": "JavaScript",
+  "topics": [],
+  "archived": false,
+  "repo_changelogs": [],
+  "bootstrap_commits": 20,
+  "max_commit_pages": 5,
+  "skip_merges": true,
+  "include_commits": true,
+  "include_releases": true,
+  "include_issues": true
+}

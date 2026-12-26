@@ -1,0 +1,32 @@
+{
+  "owner": "usexfg",
+  "repo": "fuego-valise",
+  "branch": "master",
+  "url": "https://github.com/usexfg/fuego-valise",
+  "description": "Maison XFG wallet — HEAT holdings, Hearth Floor market and limit-order exchange (XFG/HEAT), DeXFG cross-chain exchange, HEAT minting, mining pool, HEAT CDs, and Fire Aliases.",
+  "language": "Dart",
+  "topics": [
+    "cd",
+    "flutter",
+    "fuego",
+    "private",
+    "xfg",
+    "atomic-swaps",
+    "eth",
+    "solana",
+    "fire",
+    "btc"
+  ],
+  "archived": false,
+  "repo_changelogs": [
+    "CHANGELOG.agent.md",
+    "CHANGELOG.md",
+    "RELEASE_NOTES.md"
+  ],
+  "bootstrap_commits": 20,
+  "max_commit_pages": 5,
+  "skip_merges": true,
+  "include_commits": true,
+  "include_releases": true,
+  "include_issues": true
+}

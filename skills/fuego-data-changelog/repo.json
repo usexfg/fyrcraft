@@ -1,0 +1,17 @@
+{
+  "owner": "usexfg",
+  "repo": "fuego-data",
+  "branch": "master",
+  "url": "https://github.com/usexfg/fuego-data",
+  "description": "XFG images, price history dumps, GOBS, etc. Blockchain bootstrap is in Releases.",
+  "language": "Python",
+  "topics": [],
+  "archived": false,
+  "repo_changelogs": [],
+  "bootstrap_commits": 20,
+  "max_commit_pages": 5,
+  "skip_merges": true,
+  "include_commits": true,
+  "include_releases": true,
+  "include_issues": true
+}

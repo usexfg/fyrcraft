@@ -1,0 +1,17 @@
+{
+  "owner": "usexfg",
+  "repo": "zk-fire",
+  "branch": "main",
+  "url": "https://github.com/usexfg/zk-fire",
+  "description": "Fuego zk-prover using merkle proofs and xfg-starks for HEAT burn claiming",
+  "language": "Rust",
+  "topics": [],
+  "archived": false,
+  "repo_changelogs": [],
+  "bootstrap_commits": 20,
+  "max_commit_pages": 5,
+  "skip_merges": true,
+  "include_commits": true,
+  "include_releases": true,
+  "include_issues": true
+}

@@ -1,0 +1,17 @@
+{
+  "owner": "usexfg",
+  "repo": "XFG-bounties",
+  "branch": "main",
+  "url": "https://github.com/usexfg/XFG-bounties",
+  "description": "Earn XFG. Available bounties for the Fuego cryptocurrency.",
+  "language": "— (README only)",
+  "topics": [],
+  "archived": false,
+  "repo_changelogs": [],
+  "bootstrap_commits": 20,
+  "max_commit_pages": 5,
+  "skip_merges": true,
+  "include_commits": true,
+  "include_releases": true,
+  "include_issues": true
+}

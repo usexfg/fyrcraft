@@ -1,0 +1,25 @@
+{
+  "owner": "usexfg",
+  "repo": "fuego-explorer",
+  "branch": "master",
+  "url": "https://github.com/usexfg/fuego-explorer",
+  "description": "Block explorer for the Fuego network",
+  "language": "JavaScript",
+  "topics": [
+    "fandom",
+    "cryptocurrency",
+    "cryptonote",
+    "xfg",
+    "blockchain",
+    "fuego",
+    "ledger"
+  ],
+  "archived": false,
+  "repo_changelogs": [],
+  "bootstrap_commits": 20,
+  "max_commit_pages": 5,
+  "skip_merges": true,
+  "include_commits": true,
+  "include_releases": true,
+  "include_issues": true
+}

@@ -1,0 +1,31 @@
+{
+  "owner": "usexfg",
+  "repo": "fuego-legacy-desktop",
+  "branch": "master",
+  "url": "https://github.com/usexfg/fuego-legacy-desktop",
+  "description": "Fuego Desktop XFG wallet, untraceable p2p messages, Certificates of Ledger Deposit",
+  "language": "C++",
+  "topics": [
+    "banking",
+    "cryptonote",
+    "fuego",
+    "p2p",
+    "private-messages",
+    "untraceable",
+    "xfg",
+    "certificate-of-deposit",
+    "dragonglass",
+    "fango"
+  ],
+  "archived": false,
+  "repo_changelogs": [
+    "RELEASE.md",
+    "update.txt"
+  ],
+  "bootstrap_commits": 20,
+  "max_commit_pages": 5,
+  "skip_merges": true,
+  "include_commits": true,
+  "include_releases": true,
+  "include_issues": true
+}
