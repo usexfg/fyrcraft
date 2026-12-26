@@ -1,0 +1,34 @@
+{
+  "baseline_done": {
+    "commits": true,
+    "releases": true,
+    "issues": true
+  },
+  "seen_commits": [
+    "ddf9b66135e39299c71c1c4e2cdf078ffe91dcc2",
+    "1a19fd4598f63684767b3ecb16465725b0bfb59d",
+    "de6659590bc3752af3f136081a379f6688b42c94",
+    "463a0d1f0daca0fae12d0a8993a41577e32f9fcf",
+    "15f545c8d4b71a39823b803a162468f1171ecc8d",
+    "6b717d8c476ab137a827a88348a3947e39a15c3d",
+    "b12cf9e02642570377ff556eee33c05d6c156b8d",
+    "b303e0dcef7d78efaa754ea223c671533f558d40",
+    "b269a9fff6e1c9504d7b33055f84e2b130d9a95f",
+    "23326beffb81ea00e2dfc27ee7f6c901e7b7f4ff",
+    "91842822e95c6a2e6d4dcd410ec662275531a3ee",
+    "5efdb0a0accb77f064934c90c413170da61e4e29",
+    "0b5727339a2edfa5d364ad653856d212655e03e2",
+    "5c8aa3b05fe13955977af7ffaf7ac1fbbce18292",
+    "19f50335093f780b76d55179f5b8d69b8ad3dfb5",
+    "8a170e17d14736272f81f76e87ea6fe05731207e",
+    "4a9bd898401546feb1e91f4078c65fe53117591c",
+    "ad190950926c1e8f97c689799cb15e1524467b35"
+  ],
+  "last_commit_at": "2026-12-07T00:30:18Z",
+  "seen_releases": [],
+  "seen_issues": [],
+  "repo": "usexfg/xfg-api",
+  "branch": "main",
+  "skill": "xfg-api-changelog",
+  "last_sync": "2026-12-26T08:20:28Z"
+}

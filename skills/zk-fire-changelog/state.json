@@ -1,0 +1,33 @@
+{
+  "baseline_done": {
+    "commits": true,
+    "releases": true,
+    "issues": true
+  },
+  "seen_commits": [
+    "1a74278ca9fa540f4eab8f6e68b5191b77c4759a",
+    "7b7d6ac965fc28712ea5f9edbeb2fac8c5d77f38",
+    "52060744e3e245d04872c8b3a62b23a405d1e90e",
+    "2dc65afe4dda30567d334b2beb5bb0fa2f1c7809",
+    "c82d03e911db1d935d9bf6895812bd846b97c021",
+    "7bdd96783980f6e9ef24820d613585a712b28bc4",
+    "e878e26ff95d6a5d3ef7d303ca52d89dfcd4c10b",
+    "8e9c4e2b6251685243606e8997ae0370b7135b7f",
+    "687f9aa23c25b99135ce3d0a41476490f2635d98",
+    "b33b499c6dff04dbe45eaf334579cf8048ac5696"
+  ],
+  "last_commit_at": "2026-12-07T00:30:25Z",
+  "seen_releases": [],
+  "seen_issues": [
+    "5:2026-05-13T01:28:37Z",
+    "4:2026-05-13T01:27:18Z",
+    "1:2026-05-06T13:03:35Z",
+    "3:2026-05-06T13:03:17Z",
+    "2:2026-05-06T01:40:01Z"
+  ],
+  "last_issue_at": "2026-05-13T01:28:37Z",
+  "repo": "usexfg/zk-fire",
+  "branch": "main",
+  "skill": "zk-fire-changelog",
+  "last_sync": "2026-12-26T08:20:31Z"
+}

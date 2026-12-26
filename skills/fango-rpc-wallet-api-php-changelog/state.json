@@ -1,0 +1,22 @@
+{
+  "baseline_done": {
+    "commits": true,
+    "releases": true,
+    "issues": true
+  },
+  "seen_commits": [
+    "31e5341b365e72d4618255cd026646c2c4b292d4",
+    "21da5320394e0294cca6a4fa7965c3106b908926",
+    "640752d4f666999d4aa73f3eadbe2473dd01042f",
+    "48ca9c5895b1432f758a6131719cde9b51a4bbc6",
+    "1aa2a7d90ae6e07240897854d0facf061e95f918",
+    "025610ac78cf8a1c9ab1c376f0846c125ac92120"
+  ],
+  "last_commit_at": "2020-12-11T09:03:56Z",
+  "seen_releases": [],
+  "seen_issues": [],
+  "repo": "usexfg/fango-rpc-wallet-api-php",
+  "branch": "master",
+  "skill": "fango-rpc-wallet-api-php-changelog",
+  "last_sync": "2026-12-26T08:20:12Z"
+}
