@@ -1,0 +1,17 @@
+{
+  "owner": "usexfg",
+  "repo": "fango-rpc-wallet-api-php",
+  "branch": "master",
+  "url": "https://github.com/usexfg/fango-rpc-wallet-api-php",
+  "description": "API library for Fango RPC wallets in PHP",
+  "language": "PHP",
+  "topics": [],
+  "archived": false,
+  "repo_changelogs": [],
+  "bootstrap_commits": 20,
+  "max_commit_pages": 5,
+  "skip_merges": true,
+  "include_commits": true,
+  "include_releases": true,
+  "include_issues": true
+}

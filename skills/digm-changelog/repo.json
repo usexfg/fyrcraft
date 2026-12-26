@@ -1,0 +1,28 @@
+{
+  "owner": "usexfg",
+  "repo": "DIGM",
+  "branch": "main",
+  "url": "https://github.com/usexfg/DIGM",
+  "description": "DIGM (alpha): decentralized independent music discovery platform with immutable catalogue storage, user-data privacy, and untraceable payments powered by Fuego.",
+  "language": "TypeScript",
+  "topics": [
+    "defi",
+    "demu",
+    "digm",
+    "heat",
+    "indie",
+    "l2",
+    "para",
+    "privacy",
+    "fuego-xfg",
+    "spotifysucks"
+  ],
+  "archived": false,
+  "repo_changelogs": [],
+  "bootstrap_commits": 20,
+  "max_commit_pages": 5,
+  "skip_merges": true,
+  "include_commits": true,
+  "include_releases": true,
+  "include_issues": true
+}
